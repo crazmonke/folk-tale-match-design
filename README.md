@@ -271,7 +271,7 @@
 | `iconLock.png` | 잠김 (아직 해금 전 부스터) |
 | `iconTask.png` | 복원 과제 버튼 아이콘 (망치와 별, 또는 대패) |
 | `iconStorybook.png` | 이야기책 (다시 보기) |
-| `iconPlay.png`, `iconHome.png`, `iconRetry.png`, `iconSettings.png`, `iconMenu.png`, `iconClose.png` | 기본 아이콘 (무드보드 UI 키트 참고) |
+| `iconPlay.png`, `iconHome.png`, `iconRetry.png`, `iconSettings.png`, `iconMenu.png`, `iconClose.png` | 기본 아이콘 (무드보드 UI 키트 참고). `iconClose`는 창 오른쪽 위 모서리에 얹는 둥근 ✕ 단추로 써요 |
 
 **C-2 틀과 버튼** (9-slice)
 
@@ -287,6 +287,7 @@
 | `topBar.png` | 홈 위쪽 막대 (하트, 엽전, 별 세 칸) |
 | `hudPanel.png` | 레벨 위쪽 정보 칸 틀 (목표 / 레벨 / 남은 횟수 3개를 나란히 놓아요) |
 | `counterFrame.png` | 재화 숫자 칸 (무드보드의 별/하트/엽전 카운터처럼) |
+| `progressTrack.png`, `progressFill.png` | 공간 진행도 막대 (무드보드의 박 넝쿨 막대처럼). 빈 홈이 있는 막대(양 끝 박과 넝쿨 장식 포함) + 홈에 채우는 초록 알약(9-slice, 끝이 둥글게). 빈 홈의 위치(그림 비율)를 알려 주세요 |
 | `badgeHard.png`, `badgeVeryHard.png` | 어려운 레벨 표시 띠 (붉은색, 보라색). 글자는 게임이 씀 |
 | `bannerWin.png`, `bannerLose.png` | 성공/실패 창 위의 리본 띠 |
 | `speechBubble.png` | 캐릭터 대사 말풍선 (9-slice, 꼬리 포함) |
@@ -524,12 +525,19 @@ after 레이어는 게임이 떨어뜨리거나 키우며 등장시켜요. 대�
 |---|---|
 | ![](drafts-v1/previews/mock_level.png) | ![](drafts-v1/previews/mock_home.png) |
 
+## 9. 임시 UI 키트 v2 (`drafts-v2/`)
+
+게임은 지금 창 틀, 버튼, 재화 칸과 아이콘, 진행 막대를 무드보드 UI 키트 시안에서 잘라 쓰고 있어요 (2026-12-08). 주문자가 원하는 방향은 **이 시안의 단청 무늬 그대로**예요. 파일 이름, 크기, 9-slice 모서리는 [drafts-v2/README.md](drafts-v2/README.md)에 있어요. 시안을 키운 그림이라 흐리니 같은 디자인을 깨끗하게 다시 그려 주세요.
+
+![](drafts-v2/preview.png)
+
 ---
 
 ## 변경 이력
 
 | 날짜 | 버전 | 내용 |
 |---|---|---|
+| 2026-12-08 | 1.5 | C-2에 공간 진행도 막대 `progressTrack.png`, `progressFill.png` 추가, C-1 `iconClose` 쓰임 추가. 9절과 `drafts-v2/` 추가: 무드보드 UI 키트 시안을 잘라 게임에 넣은 임시 UI 그림 14장. UI는 이 시안의 단청 무늬를 기준으로 |
 | 2026-12-08 | 1.4 | A에 주문자 의견 추가: 대추, 박잎, 나팔꽃, 도라지꽃, 복주머니, 제비, 볏짚은 v0 그림을 기준으로. A-3에 "장애물은 움직일 수 없게 보이게" 요구와 확인 항목 추가 (게임은 장애물 칸에 돌판 받침을 깔아요) |
 | 2026-12-08 | 1.3 | C-2에 `popupFrameBody.png`(매듭 뺀 창 틀)와 `popupKnot.png`(매듭만) 추가. 게임에 임시 그림을 넣어 보니 9-slice가 가운데 칸을 늘려 매듭이 길게 늘어났어요. `drafts-v1/`에도 두 장 추가 |
 | 2026-12-08 | 1.2 | `drafts-v1/` 추가: 묶음 A~H 전부를 코드로 그린 임시 그림 v1(PNG 252장, SVG 원본, 생성 코드). 8절 추가. 그림 요구 변경 없음 |
