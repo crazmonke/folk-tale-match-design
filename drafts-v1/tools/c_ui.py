@@ -132,8 +132,9 @@ def knot(cx, top, sc=1.0):
     return f'<g transform="translate({cx},{top}) scale({sc})">{g}</g>'
 
 
-def popup_frame(s):
-    """1024×1024, 9-slice 모서리 160px. 매듭은 위쪽 가운데만."""
+def popup_frame(s, with_knot=True):
+    """1024×1024, 9-slice 모서리 160px. 매듭은 위쪽 가운데만.
+    with_knot=False는 매듭을 뺀 틀(popupFrameBody): 게임 9-slice는 가운데 칸을 늘리므로 매듭(popupKnot)을 따로 얹어요."""
     edge = "M40,70 C30,50 50,36 70,40 L954,40 C974,36 994,50 984,70 L984,954 C994,974 974,988 954,984 L70,984 C50,988 30,974 40,954Z"
     out = f'<path d="{edge}" fill="#000" opacity=".18" transform="translate(6,12)"/>'
     out += f'<path d="{edge}" fill="{HANJI}" filter="{s.paper(.14, .7, 9)}"/>'
@@ -141,8 +142,14 @@ def popup_frame(s):
     out += '<rect x="80" y="80" width="864" height="864" rx="16" fill="none" stroke="#D9C9A6" stroke-width="6"/>'
     for (x, y, sx, sy) in ((40, 40, 1, 1), (984, 40, -1, 1), (40, 984, 1, -1), (984, 984, -1, -1)):
         out += dancheong_corner(x, y, sx, sy, 1.5)
-    out += knot(512, 0, 1.5)
+    if with_knot:
+        out += knot(512, 0, 1.5)
     return out
+
+
+def popup_knot(s):
+    """popupFrame의 매듭만 (128×272, 같은 크기). 틀 위쪽 가운데, 윗변에 맞춰 얹어요."""
+    return knot(64, 0, 1.5)
 
 
 def popup_paper(s):
@@ -318,6 +325,8 @@ def build(add):
     for k in ("play", "home", "retry", "settings", "menu", "close"):
         add("C_ui", "icon" + k.capitalize(), 512, 512, basic_icon(k))
     add("C_ui", "popupFrame", 1024, 1024, popup_frame)
+    add("C_ui", "popupFrameBody", 1024, 1024, lambda s: popup_frame(s, False))
+    add("C_ui", "popupKnot", 128, 272, popup_knot)
     add("C_ui", "popupPaper", 512, 512, popup_paper)
     add("C_ui", "buttonPrimary", 512, 200, button(RED, 512, 200, 26))
     add("C_ui", "buttonPrimaryPressed", 512, 200, button(RED, 512, 200, 26, True))
